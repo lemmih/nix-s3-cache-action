@@ -44,9 +44,16 @@ When creating a new release:
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-15
+
 ### Fixed
 
+- Support macOS runners: use the group of root (`wheel` on macOS), the home of root (`/var/root` on macOS), a temporary file instead of `/dev/stdin` for BSD `install`, and `launchctl` to restart the Nix daemon. Skip the bucket check with a warning when the AWS CLI is not installed.
 - Check that the bucket exists with `aws s3api head-bucket` instead of `aws s3 ls`, which listed every top-level object of the cache ([#26](https://github.com/lemmih/nix-s3-cache-action/pull/26)).
+
+### Changed
+
+- Run the R2 cache test on `macos-15` as well as `ubuntu-24.04`.
 
 ## [1.0.3] - 2026-06-13
 
@@ -78,7 +85,8 @@ Initial release of nix-s3-cache.
 - AWS OIDC authentication support
 - Optional automatic bucket creation
 
-[Unreleased]: https://github.com/lemmih/nix-s3-cache-action/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/lemmih/nix-s3-cache-action/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/lemmih/nix-s3-cache-action/releases/tag/v1.0.4
 [1.0.3]: https://github.com/lemmih/nix-s3-cache-action/releases/tag/v1.0.3
 [1.0.2]: https://github.com/lemmih/nix-s3-cache-action/releases/tag/v1.0.2
 [1.0.1]: https://github.com/lemmih/nix-s3-cache-action/releases/tag/v1.0.1
