@@ -44,6 +44,10 @@ When creating a new release:
 
 ## [Unreleased]
 
+### Fixed
+
+- Check that the bucket exists with `aws s3api head-bucket` instead of `aws s3 ls`, which listed every top-level object of the cache ([#26](https://github.com/lemmih/nix-s3-cache-action/pull/26)).
+
 ## [1.0.3] - 2026-06-13
 
 ### Fixed
