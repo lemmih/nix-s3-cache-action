@@ -66,9 +66,11 @@ if [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
     export AWS_SESSION_TOKEN
   fi
 
-  # Check if bucket exists
+  # Check if bucket exists. head-bucket sends one request. `aws s3 ls`
+  # lists every top-level object, and a Nix cache has one .narinfo file per
+  # store path at the top level, so the listing grows with the cache.
   # shellcheck disable=SC2086 # Word splitting is intentional for ENDPOINT_URL_ARG
-  if ! aws s3 ls "s3://${INPUT_BUCKET}/" $ENDPOINT_URL_ARG >/dev/null 2>&1; then
+  if ! aws s3api head-bucket --bucket "${INPUT_BUCKET}" $ENDPOINT_URL_ARG >/dev/null 2>&1; then
     if [ "$INPUT_CREATE_BUCKET" = "true" ]; then
       echo "Bucket '${INPUT_BUCKET}' does not exist. Creating..."
       # shellcheck disable=SC2086 # Word splitting is intentional for ENDPOINT_URL_ARG
